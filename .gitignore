@@ -1,0 +1,16 @@
+# 发行包 zip 一律走 Releases/发行版 附件,不进 git:
+# GitHub 与 GitCode 都默认禁止 >100MB 的文件进入仓库(推送直接被拒,
+# 报 "exceeds GitHub's file size limit of 100.00 MB"),
+# 而发行包约 128MB。万一 zip 被复制进本目录,这条规则保证它不会被提交。
+# (GitCode 可在「项目设置 → 提交规则」调高单文件上限,但大包进了历史就一直在)
+# 若改用对单文件大小没有限制的自建 git 服务,可删掉这一条。
+*.zip
+
+# 分卷压缩产物(如果改用分卷方式分发)
+*.zip.*
+*.7z.*
+
+# 系统噪声
+Thumbs.db
+desktop.ini
+.DS_Store
